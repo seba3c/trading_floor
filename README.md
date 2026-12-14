@@ -1,4 +1,4 @@
-# Trading Floor with the OpenAI Agents SDK
+# OpenAI Agents SDK Trading Floor
 
 Trading Floor is a stock trading simulator built with the OpenAI Agents SDK and
 MCP tools. Four autonomous AI traders research stocks, make simulated trades,
