@@ -7,9 +7,8 @@ so the whole trading floor still runs out of the box.
 import os
 
 from dotenv import load_dotenv
+from market_simulator import simulated_price
 from massive import RESTClient
-
-from .market_simulator import simulated_price
 
 load_dotenv(override=True)
 

@@ -2,7 +2,7 @@ import os
 
 import requests
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server import MCPServer
 from pydantic import BaseModel, Field
 
 load_dotenv(override=True)
@@ -12,7 +12,7 @@ pushover_token = os.getenv("PUSHOVER_TOKEN")
 pushover_url = "https://api.pushover.net/1/messages.json"
 
 
-mcp = FastMCP("push_server")
+mcp = MCPServer("push_server")
 
 
 class PushModelArgs(BaseModel):

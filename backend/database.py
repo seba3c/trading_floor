@@ -3,10 +3,12 @@ import sqlite3
 from datetime import datetime
 
 from dotenv import load_dotenv
+from project_paths import DATA_DIR
 
 load_dotenv(override=True)
 
-DB = "accounts.db"
+DB = DATA_DIR / "accounts.db"
+DB.parent.mkdir(parents=True, exist_ok=True)
 
 
 with sqlite3.connect(DB) as conn:

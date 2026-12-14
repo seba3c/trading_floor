@@ -2,8 +2,7 @@ import secrets
 import string
 
 from agents import Span, Trace, TracingProcessor
-
-from .database import write_log
+from database import write_log
 
 ALPHANUM = string.ascii_lowercase + string.digits
 

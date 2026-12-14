@@ -1,8 +1,7 @@
-from mcp.server.fastmcp import FastMCP
+from accounts import Account
+from mcp.server import MCPServer
 
-from .accounts import Account
-
-mcp = FastMCP("accounts_server")
+mcp = MCPServer("accounts_server")
 
 
 @mcp.tool()

@@ -1,14 +1,12 @@
 import os
-from pathlib import Path
 
 from agents.mcp import MCPServerStdio, create_static_tool_filter
 from dotenv import load_dotenv
-
-from .market import massive_api_key
+from market import massive_api_key
+from project_paths import BACKEND_DIR, DATA_DIR
 
 load_dotenv(override=True)
 
-PROJECT_DIR = str(Path(__file__).resolve().parent.parent)
 tavily_env = {"TAVILY_API_KEY": os.getenv("TAVILY_API_KEY")}
 TIMEOUT = 120
 
@@ -30,8 +28,8 @@ if massive_api_key:
 else:
     market_params = {
         "command": "uv",
-        "args": ["run", "-m", "backend.market_server"],
-        "cwd": PROJECT_DIR,
+        "args": ["run", "-m", "market_server"],
+        "cwd": str(BACKEND_DIR),
     }
 
 
@@ -40,13 +38,13 @@ def trader_mcp_servers() -> list[MCPServerStdio]:
     params = [
         {
             "command": "uv",
-            "args": ["run", "-m", "backend.accounts_server"],
-            "cwd": PROJECT_DIR,
+            "args": ["run", "-m", "accounts_server"],
+            "cwd": str(BACKEND_DIR),
         },
         {
             "command": "uv",
-            "args": ["run", "-m", "backend.push_server"],
-            "cwd": PROJECT_DIR,
+            "args": ["run", "-m", "push_server"],
+            "cwd": str(BACKEND_DIR),
         },
         market_params,
     ]
@@ -68,10 +66,12 @@ def researcher_mcp_servers(name: str) -> list[MCPServerStdio]:
         client_session_timeout_seconds=TIMEOUT,
         tool_filter=create_static_tool_filter(allowed_tool_names=["tavily_search"]),
     )
+    (DATA_DIR / "memory").mkdir(parents=True, exist_ok=True)
     memory = MCPServerStdio(
         {
             "command": "npx",
             "args": ["-y", "mcp-memory-libsql"],
+            "cwd": str(DATA_DIR),
             "env": {"LIBSQL_URL": f"file:./memory/{name}.db"},
         },
         client_session_timeout_seconds=TIMEOUT,

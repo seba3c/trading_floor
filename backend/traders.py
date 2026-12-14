@@ -2,20 +2,19 @@ import json
 import os
 from contextlib import AsyncExitStack
 
+from accounts_client import read_accounts_resource, read_strategy_resource
 from agents import Agent, OpenAIChatCompletionsModel, Runner, Tool, trace
 from dotenv import load_dotenv
+from mcp_servers import researcher_mcp_servers, trader_mcp_servers
 from openai import AsyncOpenAI
-
-from .accounts_client import read_accounts_resource, read_strategy_resource
-from .mcp_servers import researcher_mcp_servers, trader_mcp_servers
-from .templates import (
+from templates import (
     rebalance_message,
     research_tool,
     researcher_instructions,
     trade_message,
     trader_instructions,
 )
-from .tracers import make_trace_id
+from tracers import make_trace_id
 
 load_dotenv(override=True)
 

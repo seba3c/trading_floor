@@ -11,3 +11,9 @@ wheels/
 .env
 .idea/
 .python-version
+
+# Local backend data
+/data/
+
+# Node.js dependencies
+node_modules/

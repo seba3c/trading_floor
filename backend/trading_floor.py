@@ -3,10 +3,9 @@ import os
 
 from agents import add_trace_processor
 from dotenv import load_dotenv
-
-from .market import is_market_open
-from .tracers import LogTracer
-from .traders import Trader
+from market import is_market_open
+from tracers import LogTracer
+from traders import Trader
 
 load_dotenv(override=True)
 

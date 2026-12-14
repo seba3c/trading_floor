@@ -1,38 +1,12 @@
-import sys
-from pathlib import Path
-
 import mcp
 from mcp import StdioServerParameters
 from mcp.client.stdio import stdio_client
-
-if sys.platform.startswith("win"):
-    # Under Windows, IPykernel's sys.stderr is not backed by a real file
-    # descriptor. Redirect errlog to DEVNULL to avoid
-    #   io.UnsupportedOperation: fileno
-    # when stdio_client creates its subprocess.
-    try:
-        from IPython import get_ipython
-
-        if get_ipython().__class__.__name__ == "ZMQInteractiveShell":
-            import functools
-            import subprocess
-
-            # we are running inside Jupyter under Windows so redirect errlog
-            stdio_client = functools.partial(
-                stdio_client,
-                errlog=subprocess.DEVNULL,
-            )
-    except (
-        ImportError,
-        ModuleNotFoundError,
-        AttributeError,
-    ):
-        pass
+from project_paths import BACKEND_DIR
 
 params = StdioServerParameters(
     command="uv",
-    args=["run", "-m", "backend.accounts_server"],
-    cwd=str(Path(__file__).resolve().parent.parent),
+    args=["run", "-m", "accounts_server"],
+    cwd=str(BACKEND_DIR),
     env=None,
 )
 

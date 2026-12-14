@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from .market import massive_api_key
+from market import massive_api_key
 
 if massive_api_key:
     note = "You have access to live market data tools; use them to look up share prices, trends, technical indicators and fundamentals."

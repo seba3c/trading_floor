@@ -5,7 +5,16 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.165.2",
+    "massive>=2.13.0",
+    "mcp>=2,<3",
+    "openai>=3.63.0",
+    "openai-agents>=0.26.2",
     "pre-commit>=4.7.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "uvicorn>=0.55.0",
 ]
 
 [tool.ruff.lint]

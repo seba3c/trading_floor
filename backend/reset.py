@@ -1,4 +1,4 @@
-from .accounts import Account
+from accounts import Account
 
 warren_strategy = """
 You are Warren, and you are named in homage to your role model, Warren Buffett.

@@ -1,8 +1,7 @@
-from mcp.server.fastmcp import FastMCP
+from market import get_share_price
+from mcp.server import MCPServer
 
-from .market import get_share_price
-
-mcp = FastMCP("market_server")
+mcp = MCPServer("market_server")
 
 
 @mcp.tool()
